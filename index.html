@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Nilai Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Sistem Input Nilai Mahasiswa</h1>
+            <p>Kelola data nilai mahasiswa dengan mudah</p>
+        </header>
+
+        <!-- Message Area -->
+        <div id="message" class="message" style="display: none;"></div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+
+        <!-- Table Section with Form Inside -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Daftar Nilai Mahasiswa</h2>
+                <button id="btnTambah" class="btn-primary">
+                    ➕ Tambah Data
+                </button>
+            </div>
+            
+            <table class="grade-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>NIM</th>
+                        <th>Mata Kuliah</th>
+                        <th>Nilai</th>
+                        <th>Grade</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="gradeTableBody">
+                    <!-- Form Row (Hidden by default) -->
+                    <tr id="formRow" style="display: none;">
+                        <td colspan="7" class="form-cell">
+                            <form id="formTambah" class="form-inline">
+                                <input type="hidden" id="mahasiswaId">
+                                <input type="hidden" id="rowIndex">
+                                
+                                <div class="form-inline-content">
+                                    <h3 id="formTitle">Tambah Data Mahasiswa</h3>
+                                    
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="nama">Nama Mahasiswa:</label>
+                                            <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="nim">NIM:</label>
+                                            <input type="text" id="nim" required placeholder="Masukkan NIM">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="mataKuliah">Mata Kuliah:</label>
+                                            <input type="text" id="mataKuliah" required placeholder="Masukkan mata kuliah">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="nilai">Nilai (0-100):</label>
+                                            <input type="number" id="nilai" min="0" max="100" required placeholder="Masukkan nilai">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-buttons">
+                                        <button type="submit" id="btnSubmit" class="btn-primary">Tambah Data</button>
+                                        <button type="button" id="btnBatal" class="btn-secondary">Batal</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </td>
+                    </tr>
+                    
+                    <!-- Data Rows will be inserted here -->
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 20px;">
+                            Loading data...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script type="module" src="firebase_config.js"></script>
+    <script type="module" src="grade-model.js"></script>
+    <script type="module" src="grade-controller.js"></script>
+    <script type="module" src="grade-view.js"></script>
+    <script type="module" src="logic.js"></script>
+</body>
+</html>
